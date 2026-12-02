@@ -115,21 +115,41 @@
 
   // Enquiry form -> mailto
   if (enquiryForm) {
+    const fieldIds = ['name', 'org', 'email', 'type', 'message'];
+    const setFieldError = (id, msg) => {
+      const input = enquiryForm.querySelector('#' + id);
+      const err = enquiryForm.querySelector('#' + id + '-error');
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg || '';
+    };
+    const clearErrors = () => fieldIds.forEach((id) => setFieldError(id, ''));
+    fieldIds.forEach((id) => {
+      const input = enquiryForm.querySelector('#' + id);
+      if (input) input.addEventListener('input', () => setFieldError(id, ''));
+    });
+
     enquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      clearErrors();
+      if (formStatus) formStatus.textContent = '';
+
       const name = enquiryForm.querySelector('#name').value.trim();
       const org = enquiryForm.querySelector('#org').value.trim();
       const email = enquiryForm.querySelector('#email').value.trim();
       const type = enquiryForm.querySelector('#type').value;
       const message = enquiryForm.querySelector('#message').value.trim();
-
       const emailInput = enquiryForm.querySelector('#email');
-      if (!name || !org || !email || !message || (emailInput && !emailInput.validity.valid)) {
-        if (formStatus) formStatus.textContent = emailInput && email && !emailInput.validity.valid
-          ? 'Please enter a valid work email address.'
-          : 'Please complete the required fields so we can understand your context.';
-        const firstInvalid = (emailInput && !emailInput.validity.valid) ? emailInput : (enquiryForm.querySelector(':invalid') || enquiryForm.querySelector('#name'));
-        if (firstInvalid) firstInvalid.focus();
+
+      let firstInvalid = null;
+      if (!name) { setFieldError('name', 'Please enter your full name.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#name'); }
+      if (!org) { setFieldError('org', 'Please enter your organization.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#org'); }
+      if (!email) { setFieldError('email', 'Please enter your work email address.'); firstInvalid = firstInvalid || emailInput; }
+      else if (emailInput && !emailInput.validity.valid) { setFieldError('email', 'Please enter a valid work email address (e.g., name@organization.com).'); firstInvalid = firstInvalid || emailInput; }
+      if (!message) { setFieldError('message', 'Please describe your system challenge or desired outcome.'); firstInvalid = firstInvalid || enquiryForm.querySelector('#message'); }
+
+      if (firstInvalid) {
+        if (formStatus) formStatus.textContent = 'Please correct the highlighted fields.';
+        firstInvalid.focus();
         return;
       }
 

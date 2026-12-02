@@ -36,7 +36,7 @@ NodiVanta positions itself as a systems technology company that embeds intellige
 - Product/R&D programs to represent truthfully: Grading Box (concept to prototype), TwinWaters (concept to prototype), NodiVanta Praxis (under development), NodiVanta Autonomous Systems / Axiom (R&D).
 - No fabricated deployments, metrics, testimonials, clients, awards, or founder credentials.
 - First draft scope: single-page online presence, deployed to GitHub Pages.
-- Contact details not finalized in repo; use clear CTA with placeholder/contact route labeled for replacement before production launch.
+- Contact route: mailto-based structured enquiry to hello@nodivanta.com (confirm monitored production inbox before public launch); upgrade to a form endpoint when available.
 
 ## Brand Commitments
 

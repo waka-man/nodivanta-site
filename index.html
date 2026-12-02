@@ -542,6 +542,7 @@
 
           <div class="contact-assurance">
             <p><strong>Based in Kigali, Rwanda.</strong> Working with institutions across Africa and internationally.</p>
+            <p>We review enquiries promptly during business days and follow up when there is a clear fit for a scoped next step. A capability statement is available on request.</p>
             <p>We treat enquiry details with discretion. Please do not send confidential records, personal health information, or restricted operational data by email.</p>
           </div>
         </div>
@@ -554,31 +555,36 @@
             <form id="enquiry-form" class="enquiry-form" novalidate>
               <div class="field">
                 <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" placeholder="Your name">
+                <p class="field-error" id="name-error" aria-live="polite"></p>
               </div>
               <div class="field">
                 <label for="org">Organization</label>
-                <input id="org" name="organization" type="text" autocomplete="organization" required placeholder="Institution or company">
+                <input id="org" name="organization" type="text" autocomplete="organization" required aria-describedby="org-error" placeholder="Institution or company">
+                <p class="field-error" id="org-error" aria-live="polite"></p>
               </div>
               <div class="field-row">
                 <div class="field">
                   <label for="email">Work email</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@organization.com">
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" placeholder="you@organization.com">
+                  <p class="field-error" id="email-error" aria-live="polite"></p>
                 </div>
                 <div class="field">
                   <label for="type">Enquiry type</label>
-                  <select id="type" name="type">
+                  <select id="type" name="type" aria-describedby="type-error">
                     <option value="System Challenge">System challenge</option>
                     <option value="Procurement">Procurement / capability</option>
                     <option value="Pilot Partnership">Pilot / partnership</option>
                     <option value="Research Collaboration">Research collaboration</option>
                     <option value="Other">Other</option>
                   </select>
+                  <p class="field-error" id="type-error" aria-live="polite"></p>
                 </div>
               </div>
               <div class="field">
                 <label for="message">System challenge</label>
-                <textarea id="message" name="message" rows="4" required placeholder="What system are you responsible for, what is constrained, and what outcome do you need?"></textarea>
+                <textarea id="message" name="message" rows="4" required aria-describedby="message-error" placeholder="What system are you responsible for, what is constrained, and what outcome do you need?"></textarea>
+                <p class="field-error" id="message-error" aria-live="polite"></p>
               </div>
               <button type="submit" class="btn btn-primary btn-full">Send enquiry</button>
               <p class="form-note">Submitting opens your email client with a pre-filled message to <a href="mailto:hello@nodivanta.com" class="inline-link">hello@nodivanta.com</a>. If it does not open, email us directly with your organization, context, and desired outcome.</p>

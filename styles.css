@@ -985,6 +985,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background-repeat: no-repeat;
   padding-right: 36px;
 }
+.field-error { font-size: 0.78rem; line-height: 1.5; color: #A33A32; min-height: 1.2em; margin: 0; }
+.field-error:empty { min-height: 0; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+  border-color: #A33A32;
+}
 .form-note, .form-status { font-size: 0.82rem; line-height: 1.6; color: var(--muted); }
 .form-status { min-height: 1.3em; }
 .form-status:not(:empty) { color: var(--ink-soft); }
