@@ -4,58 +4,138 @@
   const header = document.getElementById('site-header');
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.getElementById('nav-menu');
+  const enquiryForm = document.getElementById('enquiry-form');
+  const formStatus = document.getElementById('form-status');
+  const mobileMq = window.matchMedia('(max-width: 760px)');
 
-  // Header scroll state
-  const updateHeaderState = function() {
-    if (header) {
-      if (window.scrollY > 12) {
-        header.classList.add('is-scrolled');
-      } else {
-        header.classList.remove('is-scrolled');
-      }
-    }
+  const setHeaderState = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
   };
 
-  // Mobile nav toggle
+  // Mobile nav
+  const getFocusable = (container) =>
+    Array.from(container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'));
+
+  const closeNav = (restoreFocus = true) => {
+    if (!navToggle || !navMenu) return;
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+    navMenu.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (restoreFocus) navToggle.focus();
+  };
+
+  const openNav = () => {
+    if (!navToggle || !navMenu) return;
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', 'Close menu');
+    navMenu.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    const focusable = getFocusable(navMenu);
+    if (focusable[0]) focusable[0].focus();
+  };
+
   if (navToggle && navMenu) {
-    navToggle.addEventListener('click', function() {
+    navToggle.addEventListener('click', () => {
       const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!isOpen));
-      navMenu.classList.toggle('is-open', !isOpen);
-      document.body.style.overflow = !isOpen ? 'hidden' : '';
+      isOpen ? closeNav(false) : openNav();
+      if (isOpen) navToggle.focus();
     });
 
-    // Close nav when clicking a link
-    navMenu.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        navToggle.setAttribute('aria-expanded', 'false');
-        navMenu.classList.remove('is-open');
-        document.body.style.overflow = '';
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (mobileMq.matches) closeNav(false);
       });
     });
 
-    // Close on escape
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+    document.addEventListener('keydown', (e) => {
+      if (!navMenu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeNav(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = [navToggle, ...getFocusable(navMenu)].filter(Boolean);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    const syncNavToViewport = () => {
+      if (!mobileMq.matches && navMenu.classList.contains('is-open')) {
         navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
         navMenu.classList.remove('is-open');
         document.body.style.overflow = '';
       }
+    };
+    mobileMq.addEventListener('change', syncNavToViewport);
+    window.addEventListener('resize', syncNavToViewport);
+  }
+
+  // Scroll header
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    window.requestAnimationFrame(() => {
+      setHeaderState();
+      ticking = false;
+    });
+    ticking = true;
+  }, { passive: true });
+
+  // Enquiry form -> mailto
+  if (enquiryForm) {
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = enquiryForm.querySelector('#name').value.trim();
+      const org = enquiryForm.querySelector('#org').value.trim();
+      const email = enquiryForm.querySelector('#email').value.trim();
+      const type = enquiryForm.querySelector('#type').value;
+      const message = enquiryForm.querySelector('#message').value.trim();
+
+      if (!name || !org || !email || !message) {
+        if (formStatus) formStatus.textContent = 'Please complete the required fields so we can understand your context.';
+        const firstInvalid = enquiryForm.querySelector(':invalid') || enquiryForm.querySelector('#name');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const subject = encodeURIComponent(`${type} — ${org}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nEnquiry type: ${type}\n\nSystem challenge:\n${message}\n`
+      );
+      const mailto = `mailto:hello@nodivanta.com?subject=${subject}&body=${body}`;
+      if (formStatus) formStatus.textContent = 'Opening your email client with a pre-filled enquiry...';
+      window.location.href = mailto;
     });
   }
 
-  // Scroll handler (throttled via rAF)
-  let ticking = false;
-  window.addEventListener('scroll', function() {
-    if (!ticking) {
-      window.requestAnimationFrame(function() {
-        updateHeaderState();
-        ticking = false;
+  // Reveals
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length) {
+    document.documentElement.classList.add('reveal-ready');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
       });
-      ticking = true;
-    }
-  }, { passive: true });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  }
 
-  // Init
-  updateHeaderState();
+  setHeaderState();
 })();
