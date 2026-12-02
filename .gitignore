@@ -1,0 +1,15 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Impeccable runtime
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/critique/
+
+# Source materials (not for public site)
+Projects-20261202T152754Z-1-001.zip
+Projects-20261202T152754Z-1-001/
