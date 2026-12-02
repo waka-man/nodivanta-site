@@ -779,21 +779,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   align-items: start;
 }
 .contact-copy .section-intro { margin-top: 24px; margin-bottom: 36px; }
-.contact-types { display: flex; flex-direction: column; gap: 14px; }
-.contact-type {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.94rem;
-  color: var(--ink-soft);
-}
-.contact-type-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
 
 .contact-card {
   border: 1px solid var(--line-strong);
@@ -814,24 +799,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   margin-bottom: 28px;
 }
 .contact-card .btn { margin-bottom: 20px; }
-.contact-card-note {
-  font-size: 0.82rem;
-  line-height: 1.65;
-  color: var(--muted);
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
-}
-.contact-fallback { display: flex; flex-direction: column; gap: 4px; }
-.fallback-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.fallback-value { font-size: 0.9rem; color: var(--ink-soft); }
-.fallback-hint { color: var(--muted); font-size: 0.82rem; }
 
 /* Footer */
 .site-footer {
@@ -987,7 +954,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transition: border-color var(--transition), background var(--transition);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none;
+  outline: 2px solid rgba(30,106,99,0.25);
+  outline-offset: 1px;
   border-color: var(--accent);
   background: #fff;
 }

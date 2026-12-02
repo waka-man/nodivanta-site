@@ -104,9 +104,12 @@
       const type = enquiryForm.querySelector('#type').value;
       const message = enquiryForm.querySelector('#message').value.trim();
 
-      if (!name || !org || !email || !message) {
-        if (formStatus) formStatus.textContent = 'Please complete the required fields so we can understand your context.';
-        const firstInvalid = enquiryForm.querySelector(':invalid') || enquiryForm.querySelector('#name');
+      const emailInput = enquiryForm.querySelector('#email');
+      if (!name || !org || !email || !message || (emailInput && !emailInput.validity.valid)) {
+        if (formStatus) formStatus.textContent = emailInput && email && !emailInput.validity.valid
+          ? 'Please enter a valid work email address.'
+          : 'Please complete the required fields so we can understand your context.';
+        const firstInvalid = (emailInput && !emailInput.validity.valid) ? emailInput : (enquiryForm.querySelector(':invalid') || enquiryForm.querySelector('#name'));
         if (firstInvalid) firstInvalid.focus();
         return;
       }
