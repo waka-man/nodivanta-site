@@ -562,19 +562,19 @@
             <form id="enquiry-form" class="enquiry-form" novalidate>
               <div class="field">
                 <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" placeholder="Your name">
-                <p class="field-error" id="name-error" aria-live="polite"></p>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-invalid="false" aria-describedby="name-error" placeholder="Your name">
+                <p class="field-error" id="name-error"></p>
               </div>
               <div class="field">
                 <label for="org">Organization</label>
-                <input id="org" name="organization" type="text" autocomplete="organization" required aria-describedby="org-error" placeholder="Institution or company">
-                <p class="field-error" id="org-error" aria-live="polite"></p>
+                <input id="org" name="organization" type="text" autocomplete="organization" required aria-invalid="false" aria-describedby="org-error" placeholder="Institution or company">
+                <p class="field-error" id="org-error"></p>
               </div>
               <div class="field-row">
                 <div class="field">
                   <label for="email">Work email</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" placeholder="you@organization.com">
-                  <p class="field-error" id="email-error" aria-live="polite"></p>
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-invalid="false" aria-describedby="email-error" placeholder="you@organization.com">
+                  <p class="field-error" id="email-error"></p>
                 </div>
                 <div class="field">
                   <label for="type">Enquiry type</label>
@@ -585,13 +585,13 @@
                     <option value="Research Collaboration">Research collaboration</option>
                     <option value="Other">Other</option>
                   </select>
-                  <p class="field-error" id="type-error" aria-live="polite"></p>
+                  <p class="field-error" id="type-error"></p>
                 </div>
               </div>
               <div class="field">
                 <label for="message">System challenge</label>
-                <textarea id="message" name="message" rows="4" required aria-describedby="message-error" placeholder="What system are you responsible for, what is constrained, and what outcome do you need?"></textarea>
-                <p class="field-error" id="message-error" aria-live="polite"></p>
+                <textarea id="message" name="message" rows="4" required aria-invalid="false" aria-describedby="message-error" placeholder="What system are you responsible for, what is constrained, and what outcome do you need?"></textarea>
+                <p class="field-error" id="message-error"></p>
               </div>
               <button type="submit" class="btn btn-primary btn-full">Send enquiry</button>
               <p class="form-note">Submitting opens your email client with a pre-filled message to <a href="mailto:hello@nodivanta.com" class="inline-link">hello@nodivanta.com</a>. If it does not open, email us directly with your organization, context, and desired outcome.</p>
@@ -630,6 +630,7 @@
         <a href="#approach">Approach</a>
         <a href="#sectors">Sectors</a>
         <a href="#programs">Programs</a>
+        <a href="#about">About</a>
       </div>
 
       <div class="footer-col">

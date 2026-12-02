@@ -11,6 +11,7 @@
   --accent-deep: #185850;
   --accent-soft: rgba(30, 106, 99, 0.1);
   --accent-faint: rgba(30, 106, 99, 0.06);
+  --bg-contrast-alt: #1A2428;
   --radius: 2px;
   --container: 1320px;
   --header-h: 76px;
@@ -282,7 +283,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 /* Hero visual */
-.hero-visual { position: relative; }
 .hero-visual { position: relative; }
 .hero-visual::before {
   content: '';
@@ -1016,7 +1016,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* Statement band */
 .statement-band {
-  background: #1A2428;
+  background: var(--bg-contrast-alt, #1A2428);
   color: #F4F3EF;
   padding: 72px 0;
   border-top: 1px solid rgba(244,243,239,0.08);
