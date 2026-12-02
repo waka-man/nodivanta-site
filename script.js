@@ -95,6 +95,7 @@
         navToggle.setAttribute('aria-label', 'Open menu');
         navMenu.classList.remove('is-open');
         document.body.style.overflow = '';
+        setBackgroundInert(false);
       }
     };
     mobileMq.addEventListener('change', syncNavToViewport);
