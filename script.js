@@ -17,12 +17,29 @@
   const getFocusable = (container) =>
     Array.from(container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'));
 
+  const main = document.getElementById('main');
+  const footer = document.querySelector('.site-footer');
+
+  const setBackgroundInert = (inert) => {
+    [main, footer].forEach((el) => {
+      if (!el) return;
+      if (inert) {
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      } else {
+        el.removeAttribute('inert');
+        el.removeAttribute('aria-hidden');
+      }
+    });
+  };
+
   const closeNav = (restoreFocus = true) => {
     if (!navToggle || !navMenu) return;
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open menu');
     navMenu.classList.remove('is-open');
     document.body.style.overflow = '';
+    setBackgroundInert(false);
     if (restoreFocus) navToggle.focus();
   };
 
@@ -32,6 +49,7 @@
     navToggle.setAttribute('aria-label', 'Close menu');
     navMenu.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    setBackgroundInert(true);
     const focusable = getFocusable(navMenu);
     if (focusable[0]) focusable[0].focus();
   };
@@ -129,6 +147,15 @@
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length) {
     document.documentElement.classList.add('reveal-ready');
+    const groups = new Map();
+    revealEls.forEach((el) => {
+      const parent = el.parentElement;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push(el);
+    });
+    groups.forEach((group) => {
+      group.forEach((el, i) => el.style.setProperty('--reveal-delay', `${Math.min(i * 60, 240)}ms`));
+    });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
