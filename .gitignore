@@ -13,3 +13,7 @@ Thumbs.db
 # Source materials (not for public site)
 Projects-20261202T152754Z-1-001.zip
 Projects-20261202T152754Z-1-001/
+
+# Reference docs (local only)
+COPY.md
+DEVELOPMENT_BRIEF.md
